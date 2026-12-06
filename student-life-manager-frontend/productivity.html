@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Life Manager - Productivity</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="productivity.css">
+    <link rel="stylesheet" href="student-life-os.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+
+        <div class="app-title">
+            🎓 Student Life
+        </div>
+
+        <div class="page-title">
+            📈 Productivity
+        </div>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+        <nav>
+            <a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+            <a href="profile.html" class="nav-item">👤 Profile</a>
+            <a href="tasks.html" class="nav-item">📋 Tasks</a>
+            <a href="study-plans.html" class="nav-item">📚 Study Plans</a>
+            <a href="attendance.html" class="nav-item">🗓️ Attendance</a>
+            <a href="expenses.html" class="nav-item">💰 Expenses</a>
+            <a href="productivity.html" class="nav-item">📈 Productivity</a>
+            <a href="mind-break.html" class="nav-item">🧘 Mind Break</a>
+            <a href="score.html" class="nav-item">🎯 Student Life Score</a>
+            <a href="insights.html" class="nav-item">🧠 Smart Insights</a>
+            <a href="recommendations.html" class="nav-item">💡 Recommendations</a>
+            <a href="deadline-radar.html" class="nav-item">🎯 Deadline Radar</a>
+            <a href="exams.html" class="nav-item">📝 Exams</a>
+            <a href="performance.html" class="nav-item">📊 Performance</a>
+            <a href="notes.html" class="nav-item">🗒️ Notes</a>
+            <a href="notifications.html" class="nav-item">🔔 Notifications</a>
+
+            <button class="logout-btn" onclick="logout()">
+                🚪 Logout
+            </button>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <section class="productivity-page">
+            <header class="productivity-header">
+                <div>
+                    <h1>Productivity</h1>
+                    <p>Track daily activity, scores, and consistency.</p>
+                </div>
+
+                <img class="page-illustration header-illustration" src="illustration-productivity.svg" alt="Productivity chart rising over time">
+
+                <button class="refresh-btn" type="button" onclick="loadProductivity()">
+                    🔄 Refresh
+                </button>
+            </header>
+
+            <div id="pageMessage" class="page-message" role="status" aria-live="polite"></div>
+            <div id="loading" class="loading">Loading productivity...</div>
+
+            <section id="productivityContent" hidden>
+                <div class="metric-grid">
+                    <div class="metric-card">
+                        <span class="metric-icon">📅</span>
+                        <div>
+                            <p>Productive Days</p>
+                            <h2 id="totalProductivityDays">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <span class="metric-icon">🔥</span>
+                        <div>
+                            <p>Current Streak</p>
+                            <h2 id="currentStreak">0 days</h2>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <span class="metric-icon">🏆</span>
+                        <div>
+                            <p>Best Streak</p>
+                            <h2 id="bestStreak">0 days</h2>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <span class="metric-icon">⭐</span>
+                        <div>
+                            <p>Average Score</p>
+                            <h2 id="averageProductivityScore">0.00</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="productivity-grid">
+                    <section class="card today-card">
+                        <div class="card-title">
+                            <h2>📌 Today's Activity</h2>
+                            <span class="section-status">LIVE DATA</span>
+                        </div>
+                        <div id="todayProductivity" class="today-content">
+                            Loading today's activity...
+                        </div>
+                        <p class="activity-note">
+                            Task activity uses the backend deadline date. Attendance cannot be marked for a specific day because its backend records have no date field.
+                        </p>
+                    </section>
+
+                    <section class="card streak-card">
+                        <div class="card-title">
+                            <h2>🔥 Streak Status</h2>
+                            <span class="section-status">CONSISTENCY</span>
+                        </div>
+                        <p id="streakStatus">Loading streak status...</p>
+                        <p id="productivityLevel" class="productivity-level"></p>
+                    </section>
+                </div>
+
+                <section class="card history-card">
+                    <div class="history-header">
+                        <div>
+                            <h2>📈 Productivity History</h2>
+                            <p id="historyStatus">Loading records...</p>
+                        </div>
+                    </div>
+
+                    <div id="historyList">
+                        <p class="loading">Loading productivity history...</p>
+                    </div>
+                </section>
+            </section>
+        </section>
+    </main>
+
+    <script src="productivity.js"></script>
+    <script src="student-life-os.js"></script>
+    <script src="auth.js"></script>
+</body>
+
+</html>

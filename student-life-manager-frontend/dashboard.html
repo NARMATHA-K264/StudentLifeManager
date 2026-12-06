@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Life Manager - Dashboard</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="student-life-os.css">
+</head>
+
+<body>
+
+
+    <!-- ==========================================
+         PERMANENT TOP BAR
+         ========================================== -->
+
+    <header class="topbar">
+
+        <button class="menu-btn" onclick="toggleSidebar()">
+            ☰
+        </button>
+
+        <div class="app-title">
+            🎓 Student Life
+        </div>
+
+        <div class="page-title">📊 Dashboard</div>
+
+    </header>
+
+
+
+    <!-- ==========================================
+         SIDEBAR
+         ========================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <nav>
+
+            <a href="dashboard.html" class="nav-item">
+                📊 Dashboard
+            </a>
+
+            <a href="profile.html" class="nav-item">
+                👤 Profile
+            </a>
+
+            <a href="tasks.html" class="nav-item">
+                📋 Tasks
+            </a>
+
+            <a href="study-plans.html" class="nav-item">
+                📚 Study Plans
+            </a>
+
+            <a href="attendance.html" class="nav-item">
+                🗓️ Attendance
+            </a>
+
+            <a href="pending-tasks.html" class="nav-item">
+                🕒 Pending Tasks
+            </a>
+
+            <a href="expenses.html" class="nav-item">
+                💰 Expenses
+            </a>
+
+            <a href="productivity.html" class="nav-item">
+                📈 Productivity
+            </a>
+
+            <a href="mind-break.html" class="nav-item">
+                🧘 Mind Break
+            </a>
+
+            <a href="score.html" class="nav-item">
+                🎯 Student Life Score
+            </a>
+
+            <a href="insights.html" class="nav-item">
+                🧠 Smart Insights
+            </a>
+
+            <a href="recommendations.html" class="nav-item">
+                💡 Recommendations
+            </a>
+
+            <a href="deadline-radar.html" class="nav-item">
+                🎯 Deadline Radar
+            </a>
+
+            <a href="exams.html" class="nav-item">
+                📝 Exams
+            </a>
+
+            <a href="performance.html" class="nav-item">
+                📊 Performance
+            </a>
+
+            <a href="notes.html" class="nav-item">
+                🗒️ Notes
+            </a>
+
+            <a href="notifications.html" class="nav-item">
+                🔔 Notifications
+            </a>
+
+            <button class="logout-btn" onclick="logout()">
+                🚪 Logout
+            </button>
+
+        </nav>
+    </aside>
+
+
+
+    <!-- ==========================================
+         MAIN CONTENT
+         ========================================== -->
+
+    <main class="main-content">
+
+
+        <!-- DASHBOARD HEADER -->
+
+        <div id="dashboardHero" class="dashboard-header">
+            <div class="os-hero-copy">
+                <p class="dashboard-kicker">STUDENT LIFE / COMMAND CENTER</p>
+                <h1>Stay focused. Keep growing.</h1>
+                <p id="welcomeText">Welcome back!</p>
+            </div>
+            <div class="hero-motivational-quote">
+                <p class="dashboard-kicker">MOTIVATIONAL QUOTE</p>
+                <blockquote>“Success is the sum of small efforts, repeated day in and day out.”</blockquote>
+                <cite>— Robert Collier</cite>
+            </div>
+
+        </div>
+
+
+
+        <!-- ==========================================
+             LOADING
+             ========================================== -->
+
+        <div id="loading" class="loading">
+
+            Loading dashboard...
+
+        </div>
+
+
+
+        <!-- ==========================================
+             DASHBOARD CONTENT
+             ========================================== -->
+
+        <section id="dashboardContent" class="dashboard-content">
+
+
+
+            <!-- ==========================================
+                 SUMMARY CARDS
+                 ========================================== -->
+
+            <div class="cards">
+
+
+                <!-- PRODUCTIVITY STREAK -->
+
+                <div class="card kpi-card kpi-tasks">
+
+                    <div class="card-icon">
+                        🔥
+                    </div>
+
+                    <div>
+
+                        <p>
+                            Productivity Streak
+                        </p>
+
+                        <h2 id="dashboardStreakMetric">
+                            --
+                        </h2>
+                        <small>From productivity records</small>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- STUDY PLANS -->
+
+                <div class="card kpi-card kpi-success">
+
+                    <div class="card-icon">
+                        📚
+                    </div>
+
+                    <div>
+
+                        <p>
+                            Study Plans
+                        </p>
+
+                        <h2 id="dashboardPlansMetric">
+                            --
+                        </h2>
+                        <small>Open study planner</small>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PENDING TASKS -->
+
+                <div class="card kpi-card kpi-warning">
+
+                    <div class="card-icon">
+                        ⏳
+                    </div>
+
+                    <div>
+
+                        <p>
+                            Pending
+                        </p>
+
+                        <h2 id="pendingTasks">
+                            0
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- TOTAL EXPENSES -->
+
+                <div class="card kpi-card kpi-expenses">
+
+                    <div class="card-icon">
+                        💰
+                    </div>
+
+                    <div>
+
+                        <p>
+                            Total Expenses
+                        </p>
+
+                        <h2 id="totalExpenses">
+                            ₹0
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <div class="card kpi-card kpi-score">
+                    <div class="card-icon">🎯</div>
+                    <div>
+                        <p>Student Life Score</p>
+                        <h2 id="dashboardScoreMetric">--</h2>
+                        <small>From analytics</small>
+                    </div>
+                </div>
+
+                <div class="card kpi-card kpi-attendance">
+                    <div class="card-icon">🗓️</div>
+                    <div>
+                        <p>Attendance records</p>
+                        <h2 id="dashboardAttendanceMetric">0</h2>
+                        <small>Recorded activity</small>
+                    </div>
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ==========================================
+                 SECOND ROW
+                 ========================================== -->
+
+            <div class="dashboard-grid">
+
+
+
+                <!-- ==========================================
+                     STUDENT LIFE SCORE
+                     ========================================== -->
+
+                <div class="dashboard-card score-card dashboard-feature-card">
+
+                    <div class="card-title">
+
+                        <h2>
+                            🎯 Student Life Score
+                        </h2>
+
+                    </div>
+
+
+                    <div class="score-circle">
+
+                        <span id="scoreValue">
+                            --
+                        </span>
+
+                    </div>
+
+
+                    <p id="scoreText">
+                        Loading score...
+                    </p>
+
+                </div>
+
+
+
+                <!-- ==========================================
+                     ATTENDANCE
+                     ========================================== -->
+
+                <div class="dashboard-card dashboard-feature-card">
+
+                    <div class="card-title">
+
+                        <h2>
+                            🗓️ Attendance
+                        </h2>
+
+                    </div>
+
+
+                    <div class="big-number">
+
+                        <span id="attendanceRecords">
+                            0
+                        </span>
+
+                    </div>
+
+
+                    <p>
+                        Attendance records
+                    </p>
+
+
+                    <a href="attendance.html" class="view-btn">
+                        View Attendance
+                    </a>
+
+                </div>
+
+
+
+            </div>
+
+
+
+            <!-- ==========================================
+                 SMART INSIGHTS
+                 ========================================== -->
+
+            <div class="dashboard-card">
+
+                <div class="card-title">
+
+                    <h2>
+                        🧠 Smart Insights
+                    </h2>
+
+
+                    <a href="insights.html" class="small-link">
+                        View All
+                    </a>
+
+                </div>
+
+
+                <div id="insightsContainer">
+
+                    <p>
+                        Loading insights...
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ==========================================
+                 RECOMMENDATIONS
+                 ========================================== -->
+
+            <div class="dashboard-card">
+
+                <div class="card-title">
+
+                    <h2>
+                        💡 Recommendations
+                    </h2>
+
+
+                    <a href="recommendations.html" class="small-link">
+                        View All
+                    </a>
+
+                </div>
+
+
+                <div id="recommendationsContainer">
+
+                    <p>
+                        Loading recommendations...
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="dashboard-lower-grid">
+                <section class="dashboard-card dashboard-data-panel">
+                    <div class="card-title"><h2>📚 Academic Overview</h2></div>
+                    <div class="academic-signals">
+                        <div class="signal-row"><span>Student Life Score</span><strong id="academicScore">--</strong></div>
+                        <div class="signal-row"><span>Attendance records</span><strong id="academicAttendance">--</strong></div>
+                        <div class="signal-row"><span>Study plans</span><strong id="academicPlans">--</strong></div>
+                        <div class="dashboard-links"><a href="performance.html" class="small-link">Open Performance</a><a href="study-plans.html" class="small-link">Open Study Plans</a></div>
+                    </div>
+                </section>
+
+                <section class="dashboard-card dashboard-data-panel">
+                    <div class="card-title"><h2>⚡ Today's Focus</h2></div>
+                    <div id="dashboardFocus" class="dashboard-list"><p class="honest-state-copy">Loading focus records...</p></div>
+                </section>
+
+                <section class="dashboard-card dashboard-data-panel">
+                    <div class="card-title"><h2>⏰ Upcoming Deadlines</h2></div>
+                    <div id="dashboardDeadlines" class="dashboard-list"><p class="honest-state-copy">Loading deadlines...</p></div>
+                </section>
+
+                <section class="dashboard-card dashboard-data-panel">
+                    <div class="card-title"><h2>🕘 Recent Activity</h2></div>
+                    <div class="honest-state">
+                        <strong>No chronological activity feed available</strong>
+                        <p>The current APIs do not provide reliable activity timestamps, so this timeline remains honest.</p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ==========================================
+                 QUICK ACTIONS
+                 ========================================== -->
+
+            <div class="dashboard-card">
+
+                <div class="card-title">
+
+                    <h2>
+                        ⚡ Quick Actions
+                    </h2>
+
+                </div>
+
+
+                <div class="quick-actions">
+
+
+                    <a href="tasks.html" class="action-btn">
+                        ➕ Add Task
+                    </a>
+
+
+                    <a href="study-plans.html" class="action-btn">
+                        📚 Study Plan
+                    </a>
+
+
+                    <a href="attendance.html" class="action-btn">
+                        🗓️ Attendance
+                    </a>
+
+
+                    <a href="expenses.html" class="action-btn">
+                        💰 Add Expense
+                    </a>
+
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- ==========================================
+         JAVASCRIPT
+         ========================================== -->
+
+    <script src="dashboard.js"></script>
+    <script src="student-life-os.js"></script>
+    <script src="auth.js"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f8fc">
+    <title>Welcome Back | Student Life</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="student-life-os.css">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body class="login-page">
+    <main class="login-shell">
+        <section class="login-story" aria-labelledby="storyTitle">
+            <a class="brand brand-light" href="login.html" aria-label="Student Life home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <path d="m4 12 12-7 12 7-12 7-12-7Z" fill="currentColor"/>
+                        <path d="M9 15v6c4 3 10 3 14 0v-6l-7 4-7-4Z" fill="currentColor" opacity=".76"/>
+                        <path d="M28 13v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="28" cy="23" r="1.5" fill="currentColor"/>
+                    </svg>
+                </span>
+                <span>student life</span>
+            </a>
+
+            <div class="story-content">
+                <p class="eyebrow"><span></span> YOUR CAMPUS, IN SYNC</p>
+                <h1 id="storyTitle">Make room for<br>what matters.</h1>
+                <p class="story-copy">Stay on top of classes, find your rhythm, and make the most of every part of college life.</p>
+
+                <div class="campus-scene">
+                    <img src="images/login-image.png" alt="A student working on a laptop with digital technology graphics around her">
+                    <div class="scene-note note-schedule" aria-hidden="true">
+                        <span class="note-icon note-purple">⌁</span>
+                        <span><strong>Study session</strong><small>Library · 2:30 PM</small></span>
+                        <span class="note-dot"></span>
+                    </div>
+                    <div class="scene-note note-assignment" aria-hidden="true">
+                        <span class="note-icon note-blue">✓</span>
+                        <span><strong>Project due soon</strong><small>Keep your week on track</small></span>
+                    </div>
+                    <div class="scene-note note-event" aria-hidden="true">
+                        <span class="event-date"><strong>18</strong><small>OCT</small></span>
+                        <span><strong>Campus fest</strong><small>See you there!</small></span>
+                    </div>
+                </div>
+
+                <div class="story-footer">
+                    <div class="student-avatars" aria-hidden="true">
+                        <span>M</span><span>J</span><span>A</span><span>+</span>
+                    </div>
+                    <p>Better together, on and off campus.</p>
+                </div>
+            </div>
+            <div class="story-orb story-orb-one" aria-hidden="true"></div>
+            <div class="story-orb story-orb-two" aria-hidden="true"></div>
+        </section>
+
+        <section class="login-panel" aria-labelledby="welcomeTitle">
+            <div class="login-form-wrap">
+                <div class="mobile-brand brand">
+                    <span class="brand-mark" aria-hidden="true">
+                        <svg viewBox="0 0 32 32" fill="none">
+                            <path d="m4 12 12-7 12 7-12 7-12-7Z" fill="currentColor"/>
+                            <path d="M9 15v6c4 3 10 3 14 0v-6l-7 4-7-4Z" fill="currentColor" opacity=".76"/>
+                            <path d="M28 13v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="28" cy="23" r="1.5" fill="currentColor"/>
+                        </svg>
+                    </span>
+                    <span>student life</span>
+                </div>
+
+                <div class="welcome-copy">
+                    <div class="welcome-icon" aria-hidden="true">
+                        <svg viewBox="0 0 32 32" fill="none">
+                            <path d="m4 12 12-7 12 7-12 7-12-7Z" fill="currentColor"/>
+                            <path d="M9 15v6c4 3 10 3 14 0v-6l-7 4-7-4Z" fill="currentColor" opacity=".76"/>
+                            <path d="M28 13v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="28" cy="23" r="1.5" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <p class="welcome-overline">YOUR STUDENT LIFE, SIMPLIFIED</p>
+                    <h2 id="welcomeTitle">Welcome Back!</h2>
+                    <p class="welcome-subtitle">Manage your student life in one place.</p>
+                </div>
+
+                <form id="loginForm" class="login-form">
+                    <div class="input-group">
+                        <label for="email">Email / Student ID</label>
+                        <input type="text" id="email" name="email" placeholder="Enter your email or student ID" autocomplete="username" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+                    </div>
+                    <div class="form-options">
+                        <label class="remember-option" for="rememberMe">
+                            <input type="checkbox" id="rememberMe" name="rememberMe">
+                            <span>Remember me</span>
+                        </label>
+                        <a class="text-link" href="#">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="login-btn">
+                        <span>Login</span>
+                        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                            <path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </form>
+
+                <p id="message" role="status" aria-live="polite"></p>
+
+                <p class="signup-prompt">Don't have an account? <a class="text-link" href="#">Sign Up</a></p>
+
+                <div class="demo-info">
+                    <span class="demo-icon" aria-hidden="true">i</span>
+                    <p><strong>Demo access</strong><span>Email: noah@gmail.com &nbsp;·&nbsp; Password: 1234</span></p>
+                </div>
+
+                <p class="privacy-note">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M8 1.5 2.5 3.7v3.7c0 3.2 2.2 5.8 5.5 7.1 3.3-1.3 5.5-3.9 5.5-7.1V3.7L8 1.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+                        <path d="m5.8 7.8 1.5 1.5 3-3.1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Your student account is safe with us.
+                </p>
+            </div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

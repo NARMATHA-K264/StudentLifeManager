@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-labelledby="title desc">
+  <title id="title">Student workspace illustration</title>
+  <desc id="desc">An open notebook with a small spark and calendar mark.</desc>
+  <rect width="160" height="120" rx="20" fill="#eef0ff"/>
+  <path d="M35 32c15-8 29-8 45 1v52c-16-9-30-9-45-1V32Z" fill="#fff" stroke="#4f46e5" stroke-width="4"/>
+  <path d="M125 32c-15-8-29-8-45 1v52c16-9 30-9 45-1V32Z" fill="#f8faff" stroke="#4f46e5" stroke-width="4"/>
+  <path d="M48 49h21M48 60h18M93 49h20M93 60h15" stroke="#a5b4fc" stroke-width="4" stroke-linecap="round"/>
+  <path d="M115 18v18M106 27h18" stroke="#22d3ee" stroke-width="4" stroke-linecap="round"/>
+</svg>

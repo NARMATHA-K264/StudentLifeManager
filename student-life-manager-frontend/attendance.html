@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Life Manager - Attendance</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="attendance.css">
+    <link rel="stylesheet" href="student-life-os.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+
+        <div class="app-title">
+            🎓 Student Life
+        </div>
+
+        <div class="page-title">🗓️ Attendance</div>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+        <nav>
+            <a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+            <a href="profile.html" class="nav-item">👤 Profile</a>
+            <a href="tasks.html" class="nav-item">📋 Tasks</a>
+            <a href="study-plans.html" class="nav-item">📚 Study Plans</a>
+            <a href="attendance.html" class="nav-item">🗓️ Attendance</a>
+            <a href="expenses.html" class="nav-item">💰 Expenses</a>
+            <a href="productivity.html" class="nav-item">📈 Productivity</a>
+            <a href="mind-break.html" class="nav-item">🧘 Mind Break</a>
+            <a href="score.html" class="nav-item">🎯 Student Life Score</a>
+            <a href="insights.html" class="nav-item">🧠 Smart Insights</a>
+            <a href="recommendations.html" class="nav-item">💡 Recommendations</a>
+            <a href="deadline-radar.html" class="nav-item">⏰ Deadline Radar</a>
+            <a href="exams.html" class="nav-item">📝 Exams</a>
+            <a href="performance.html" class="nav-item">📈 Performance</a>
+            <a href="notes.html" class="nav-item">🗒️ Notes</a>
+            <a href="notifications.html" class="nav-item">🔔 Notifications</a>
+
+            <button class="logout-btn" onclick="logout()">
+                🚪 Logout
+            </button>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <section class="attendance-page">
+            <header class="attendance-header">
+                <div>
+                    <h1>Attendance</h1>
+                    <p>Track attendance by subject.</p>
+                </div>
+
+                <img class="page-illustration header-illustration" src="illustration-attendance.svg" alt="Attendance calendar with completed classes">
+
+                <button class="refresh-btn" type="button" onclick="loadAttendance()">
+                    🔄 Refresh
+                </button>
+            </header>
+
+            <div id="pageMessage" class="page-message" role="status" aria-live="polite"></div>
+
+            <section class="attendance-summary" aria-label="Attendance summary">
+                <div class="summary-card">
+                    <span class="summary-icon">📚</span>
+                    <div>
+                        <p>Total Classes</p>
+                        <h2 id="totalClasses">0</h2>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <span class="summary-icon">✅</span>
+                    <div>
+                        <p>Attended</p>
+                        <h2 id="attendedClasses">0</h2>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <span class="summary-icon">❌</span>
+                    <div>
+                        <p>Absent</p>
+                        <h2 id="absentClasses">0</h2>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <span class="summary-icon">📊</span>
+                    <div>
+                        <p>Overall Percentage</p>
+                        <h2 id="attendancePercentage">0.00%</h2>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <span class="summary-icon">📖</span>
+                    <div>
+                        <p>Subjects</p>
+                        <h2 id="subjectCount">0</h2>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card attendance-form-card">
+                <div class="card-title">
+                    <h2>➕ Add Attendance</h2>
+                </div>
+
+                <form id="attendanceForm">
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="totalClassesInput">Total classes</label>
+                            <input type="number" id="totalClassesInput" min="1" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="attendedClassesInput">Attended classes</label>
+                            <input type="number" id="attendedClassesInput" min="0" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="absentClassesInput">Absent classes</label>
+                            <input type="number" id="absentClassesInput" value="0" readonly>
+                        </div>
+                    </div>
+
+                    <button class="primary-btn" id="saveAttendanceButton" type="submit">
+                        Add Attendance
+                    </button>
+                </form>
+            </section>
+
+            <section class="card records-card">
+                <div class="records-header">
+                    <div>
+                        <h2>🗓️ Subject Attendance</h2>
+                        <p id="recordCount">Loading records...</p>
+                    </div>
+                </div>
+
+                <div id="attendanceList">
+                    <p class="loading">Loading attendance...</p>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <script src="attendance.js"></script>
+    <script src="student-life-os.js"></script>
+    <script src="auth.js"></script>
+</body>
+
+</html>

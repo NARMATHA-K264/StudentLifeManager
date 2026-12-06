@@ -1,0 +1,503 @@
+.page-title {
+    margin-left: 28px;
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.study-plans-page {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 30px 30px 48px;
+}
+
+.study-plans-header,
+.plans-header,
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.study-plans-header {
+    align-items: flex-end;
+    margin-bottom: 20px;
+}
+
+.study-plans-header h1 {
+    margin: 7px 0 8px;
+    color: #222;
+    font-size: 34px;
+    line-height: 1.1;
+}
+
+.study-plans-header p:last-child,
+.plans-header p {
+    color: #777;
+    margin-top: 5px;
+    line-height: 1.5;
+}
+
+.section-kicker {
+    color: #667eea !important;
+    font-size: 11px !important;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin: 0 !important;
+}
+
+.refresh-btn,
+.secondary-btn {
+    border: none;
+    background: #eef0ff;
+    color: #667eea;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.refresh-btn:hover,
+.secondary-btn:hover {
+    background: #e2e5ff;
+}
+
+.page-message {
+    min-height: 24px;
+    margin-bottom: 12px;
+    color: #667eea;
+    font-weight: bold;
+}
+
+.page-message.error {
+    color: #c62828;
+}
+
+.page-message.success {
+    color: #19733e;
+}
+
+.study-overview {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.overview-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 104px;
+    padding: 20px;
+    border-radius: 15px;
+    background: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+.overview-icon,
+.form-mark {
+    display: grid;
+    place-items: center;
+    flex: 0 0 50px;
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    background: #eef0ff;
+    color: #667eea;
+    font-size: 24px;
+}
+
+.overview-icon-success {
+    background: #dff6e5;
+    color: #19733e;
+}
+
+.overview-icon-warning {
+    background: #fff1cc;
+    color: #9a6700;
+}
+
+.overview-card div {
+    display: grid;
+    gap: 4px;
+}
+
+.overview-card span:not(.overview-icon) {
+    color: #777;
+    font-size: 13px;
+}
+
+.overview-card strong {
+    color: #333;
+    font-size: 27px;
+    line-height: 1;
+}
+
+.plan-layout {
+    display: grid;
+    grid-template-columns: minmax(310px, 0.85fr) minmax(0, 1.6fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.plan-form-card,
+.plans-card {
+    min-width: 0;
+    padding: 25px;
+    border-radius: 15px;
+    background: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-heading h2,
+.plans-header h2 {
+    margin-top: 5px;
+    color: #333;
+    font-size: 21px;
+}
+
+.form-mark {
+    flex-basis: 42px;
+    width: 42px;
+    height: 42px;
+    font-size: 19px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.form-field label {
+    margin-bottom: 7px;
+    color: #333;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-field input,
+.form-field select {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    outline: none;
+    color: #333;
+    background: white;
+    font: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px #eef0ff;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.primary-btn {
+    min-height: 44px;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #667eea;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.primary-btn:hover {
+    background: #5568d9;
+}
+
+.primary-btn:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.plans-header {
+    align-items: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.plans-status {
+    padding: 7px 10px;
+    border-radius: 20px;
+    background: #eef0ff;
+    color: #667eea;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.plan-item {
+    margin-top: 14px;
+    padding: 20px;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    background: white;
+    transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.plan-item:hover {
+    border-color: #cfd4f8;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+.plan-item.completed {
+    background: #fbfdfb;
+}
+
+.plan-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.plan-title {
+    color: #333;
+    font-size: 19px;
+    font-weight: bold;
+    line-height: 1.25;
+}
+
+.plan-item.completed .plan-title {
+    color: #666;
+}
+
+.plan-topic {
+    margin-top: 6px;
+    color: #666;
+    font-size: 14px;
+}
+
+.plan-badge {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #eee;
+    color: #555;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+}
+
+.status-completed,
+.priority-low {
+    background: #dff6e5;
+    color: #19733e;
+}
+
+.status-pending,
+.priority-medium {
+    background: #fff1cc;
+    color: #9a6700;
+}
+
+.priority-high {
+    background: #ffe1e1;
+    color: #c62828;
+}
+
+.plan-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid #e5e5e5;
+}
+
+.detail-badge {
+    background: #f5f7fb;
+    color: #555;
+}
+
+.plan-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.plan-actions button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.complete-plan-btn {
+    background: #dff6e5;
+    color: #19733e;
+}
+
+.edit-plan-btn {
+    background: #eef0ff;
+    color: #667eea;
+}
+
+.delete-plan-btn {
+    background: #ffe1e1;
+    color: #c62828;
+}
+
+.plan-actions button:hover {
+    filter: brightness(0.96);
+}
+
+.loading,
+.empty-plans {
+    padding: 35px 20px;
+    color: #777;
+    text-align: center;
+}
+
+body.dark {
+    background: #171a2b;
+    color: #f2f3f8;
+}
+
+body.dark .study-plans-header h1,
+body.dark .section-heading h2,
+body.dark .plans-header h2,
+body.dark .overview-card strong,
+body.dark .plan-title,
+body.dark .form-field label {
+    color: #f2f3f8;
+}
+
+body.dark .study-plans-header p:last-child,
+body.dark .plans-header p,
+body.dark .overview-card span:not(.overview-icon),
+body.dark .plan-topic,
+body.dark .loading,
+body.dark .empty-plans {
+    color: #aeb4c9;
+}
+
+body.dark .overview-card,
+body.dark .plan-form-card,
+body.dark .plans-card,
+body.dark .plan-item {
+    background: #22263a;
+}
+
+body.dark .overview-icon,
+body.dark .form-mark,
+body.dark .plans-status,
+body.dark .edit-plan-btn {
+    background: #373d59;
+}
+
+body.dark .overview-icon-success,
+body.dark .complete-plan-btn,
+body.dark .status-completed,
+body.dark .priority-low,
+body.dark .overview-icon-warning,
+body.dark .status-pending,
+body.dark .priority-medium,
+body.dark .priority-high,
+body.dark .delete-plan-btn {
+    background: #373d59;
+}
+
+body.dark .form-field input,
+body.dark .form-field select {
+    border-color: #373d59;
+    background: #22263a;
+    color: #f2f3f8;
+}
+
+body.dark .form-field input:focus,
+body.dark .form-field select:focus {
+    box-shadow: 0 0 0 3px #373d59;
+}
+
+body.dark .plans-header,
+body.dark .plan-info,
+body.dark .plan-item {
+    border-color: #373d59;
+}
+
+body.dark .detail-badge {
+    background: #373d59;
+    color: #d5d8e5;
+}
+
+@media (max-width: 900px) {
+    .study-plans-page {
+        padding: 24px 20px 36px;
+    }
+
+    .plan-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .page-title {
+        margin-left: 15px;
+        font-size: 16px;
+    }
+
+    .study-plans-header,
+    .plans-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .study-plans-header h1 {
+        font-size: 30px;
+    }
+
+    .refresh-btn {
+        width: 100%;
+    }
+
+    .study-overview,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .plan-form-card,
+    .plans-card {
+        padding: 22px 18px;
+    }
+
+    .plan-top {
+        flex-direction: column;
+    }
+}

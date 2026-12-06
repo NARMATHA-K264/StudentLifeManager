@@ -1,0 +1,421 @@
+.expenses-page {
+    padding: 28px 30px 40px;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.expenses-header,
+.expenses-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.expenses-header {
+    margin-bottom: 20px;
+}
+
+.expenses-header h1 {
+    color: #222;
+    font-size: 30px;
+    margin-bottom: 6px;
+}
+
+.expenses-header p,
+.expenses-list-header p {
+    color: #777;
+    margin-top: 5px;
+}
+
+.refresh-btn {
+    border: none;
+    background: #eef0ff;
+    color: #667eea;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.refresh-btn:hover {
+    background: #e2e5ff;
+}
+
+.page-message {
+    min-height: 24px;
+    margin-bottom: 12px;
+    color: #667eea;
+    font-weight: bold;
+}
+
+.page-message.error {
+    color: #c62828;
+}
+
+.page-message.success {
+    color: #19733e;
+}
+
+.expense-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.summary-card {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+    border: 1px solid transparent;
+}
+
+.summary-icon {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #eef0ff;
+    font-size: 25px;
+}
+
+.summary-card p {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.summary-card h2 {
+    color: #333;
+    font-size: 25px;
+}
+
+.analysis-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+.analysis-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.analysis-header p {
+    color: #777;
+    margin-top: 5px;
+}
+
+.period-selector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #555;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.period-selector select {
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    color: #555;
+    background: white;
+    font-size: 14px;
+}
+
+.analysis-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 22px;
+    padding: 14px 16px;
+    border-radius: 9px;
+    background: #eef0ff;
+    color: #555;
+}
+
+.analysis-total-row strong {
+    color: #667eea;
+    font-size: 20px;
+}
+
+.analysis-groups {
+    display: grid;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.analysis-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 11px 12px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.analysis-row:last-child {
+    border-bottom: none;
+}
+
+.analysis-row-label {
+    color: #555;
+    font-weight: bold;
+}
+
+.analysis-row-amount {
+    color: #333;
+    font-weight: bold;
+}
+
+.expense-form-card,
+.expenses-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-field-wide {
+    grid-column: 1 / -1;
+}
+
+.form-field label {
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+.form-field input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+}
+
+.form-field input:focus {
+    border-color: #667eea;
+}
+
+.primary-btn {
+    margin-top: 22px;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    background: #667eea;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.primary-btn:hover {
+    background: #5568d9;
+}
+
+.primary-btn:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.expense-record {
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    padding: 18px;
+    margin-top: 12px;
+    background: white;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.expense-record:hover {
+    border-color: #cfd4f8;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+.expense-record:first-child {
+    margin-top: 20px;
+}
+
+.expense-record-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.expense-category {
+    color: #333;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.expense-amount {
+    color: #667eea;
+    font-size: 18px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.expense-description {
+    color: #666;
+    margin-top: 7px;
+}
+
+.expense-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.expense-badge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #eef0ff;
+    color: #555;
+    font-size: 12px;
+}
+
+.expense-actions {
+    margin-top: 15px;
+}
+
+.delete-btn {
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: #ffe1e1;
+    color: #c62828;
+    cursor: pointer;
+}
+
+.loading,
+.empty-expenses {
+    padding: 30px;
+    color: #777;
+    text-align: center;
+}
+
+body.dark .expenses-header h1,
+body.dark .analysis-card h2,
+body.dark .expense-form-card h2,
+body.dark .expenses-card h2,
+body.dark .summary-card h2,
+body.dark .expense-category {
+    color: #f2f3f8;
+}
+
+body.dark .expenses-header p,
+body.dark .expenses-list-header p,
+body.dark .analysis-header p,
+body.dark .loading,
+body.dark .empty-expenses {
+    color: #aeb4c9;
+}
+
+body.dark .summary-card,
+body.dark .analysis-card,
+body.dark .expense-form-card,
+body.dark .expenses-card,
+body.dark .expense-record {
+    background: #22263a;
+    border-color: #373d59;
+}
+
+body.dark .summary-icon,
+body.dark .analysis-total-row,
+body.dark .refresh-btn,
+body.dark .expense-badge,
+body.dark .delete-btn {
+    background: #373d59;
+}
+
+body.dark .period-selector,
+body.dark .analysis-row-label,
+body.dark .analysis-row-amount,
+body.dark .form-field label,
+body.dark .expense-description {
+    color: #d5d8e5;
+}
+
+body.dark .period-selector select,
+body.dark .form-field input {
+    border-color: #373d59;
+    background: #22263a;
+    color: #f2f3f8;
+}
+
+body.dark .analysis-row {
+    border-color: #373d59;
+}
+
+@media (max-width: 900px) {
+    .expenses-page {
+        padding: 20px 15px 30px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .expense-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .form-field-wide {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .expenses-header,
+    .expenses-list-header,
+    .analysis-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .expense-summary,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-field-wide {
+        grid-column: auto;
+    }
+
+    .period-selector {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .period-selector select {
+        flex: 1;
+    }
+}

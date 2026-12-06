@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Life Manager - Expenses</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="expenses.css">
+    <link rel="stylesheet" href="student-life-os.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+
+        <div class="app-title">
+            🎓 Student Life
+        </div>
+
+        <div class="page-title">💰 Expenses</div>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+        <nav>
+            <a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+            <a href="profile.html" class="nav-item">👤 Profile</a>
+            <a href="tasks.html" class="nav-item">📋 Tasks</a>
+            <a href="study-plans.html" class="nav-item">📚 Study Plans</a>
+            <a href="attendance.html" class="nav-item">🗓️ Attendance</a>
+            <a href="expenses.html" class="nav-item">💰 Expenses</a>
+            <a href="productivity.html" class="nav-item">📈 Productivity</a>
+            <a href="mind-break.html" class="nav-item">🧘 Mind Break</a>
+            <a href="score.html" class="nav-item">🎯 Student Life Score</a>
+            <a href="insights.html" class="nav-item">🧠 Smart Insights</a>
+            <a href="recommendations.html" class="nav-item">💡 Recommendations</a>
+            <a href="deadline-radar.html" class="nav-item">🎯 Deadline Radar</a>
+            <a href="exams.html" class="nav-item">📝 Exams</a>
+            <a href="performance.html" class="nav-item">📊 Performance</a>
+            <a href="notes.html" class="nav-item">🗒️ Notes</a>
+            <a href="notifications.html" class="nav-item">🔔 Notifications</a>
+
+            <button class="logout-btn" onclick="logout()">
+                🚪 Logout
+            </button>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <section class="expenses-page">
+            <header class="expenses-header">
+                <div>
+                    <h1>Expenses</h1>
+                    <p>Track your spending and keep your budget visible.</p>
+                </div>
+
+                <img class="page-illustration header-illustration" src="illustration-expenses.svg" alt="Budget and expense tracking illustration">
+
+                <button class="refresh-btn" type="button" onclick="loadExpenses()">
+                    🔄 Refresh
+                </button>
+            </header>
+
+            <div id="pageMessage" class="page-message" role="status" aria-live="polite"></div>
+
+            <section class="expense-summary" aria-label="Expense summary">
+                <div class="summary-card summary-card-primary">
+                    <span class="summary-icon">💰</span>
+                    <div>
+                        <p>Total Spending</p>
+                        <h2 id="totalSpending">₹0.00</h2>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <span class="summary-icon">📅</span>
+                    <div>
+                        <p>This Week</p>
+                        <h2 id="weeklySpending">₹0.00</h2>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <span class="summary-icon">🗓️</span>
+                    <div>
+                        <p>This Month</p>
+                        <h2 id="monthlySpending">₹0.00</h2>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <span class="summary-icon">🧾</span>
+                    <div>
+                        <p>Transactions</p>
+                        <h2 id="expenseCount">0</h2>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card analysis-card">
+                <div class="analysis-header">
+                    <div>
+                        <h2>📊 Expense Analysis</h2>
+                        <p id="analysisPeriodLabel">This week</p>
+                    </div>
+
+                    <label class="period-selector" for="analysisPeriod">
+                        <span>View</span>
+                        <select id="analysisPeriod">
+                            <option value="week">This Week</option>
+                            <option value="month">This Month</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="analysis-total-row">
+                    <span id="analysisTotalLabel">Weekly Total</span>
+                    <strong id="analysisTotal">₹0.00</strong>
+                </div>
+
+                <div id="analysisGroups" class="analysis-groups">
+                    <p class="loading">Loading analysis...</p>
+                </div>
+            </section>
+
+            <section class="card expense-form-card">
+                <div class="card-title">
+                    <h2>➕ Add Expense</h2>
+                </div>
+
+                <form id="expenseForm">
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="category">Category</label>
+                            <input type="text" id="category" placeholder="Food, travel, supplies" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="amount">Amount</label>
+                            <input type="number" id="amount" min="0.01" step="0.01" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="expenseDate">Date</label>
+                            <input type="date" id="expenseDate" required>
+                        </div>
+
+                        <div class="form-field form-field-wide">
+                            <label for="description">Description</label>
+                            <input type="text" id="description" placeholder="Optional details">
+                        </div>
+                    </div>
+
+                    <button class="primary-btn" id="saveExpenseButton" type="submit">
+                        Add Expense
+                    </button>
+                </form>
+            </section>
+
+            <section class="card expenses-card">
+                <div class="expenses-list-header">
+                    <div>
+                        <h2>🧾 Saved Expenses</h2>
+                        <p id="listStatus">Loading expenses...</p>
+                    </div>
+                </div>
+
+                <div id="expenseList">
+                    <p class="loading">Loading expenses...</p>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <script src="expenses.js"></script>
+    <script src="student-life-os.js"></script>
+    <script src="auth.js"></script>
+</body>
+
+</html>

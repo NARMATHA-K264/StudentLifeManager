@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Life Manager - Mind Break</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="mind-break.css">
+    <link rel="stylesheet" href="student-life-os.css">
+</head>
+<body>
+<header class="topbar">
+    <button class="menu-btn" type="button" onclick="toggleSidebar()" aria-label="Toggle navigation">☰</button>
+    <div class="app-title">🎓 Student Life</div>
+    <div class="page-title">🧘 Mind Break</div>
+</header>
+<aside class="sidebar" id="sidebar"><nav>
+    <a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+    <a href="profile.html" class="nav-item">👤 Profile</a>
+    <a href="tasks.html" class="nav-item">📋 Tasks</a>
+    <a href="study-plans.html" class="nav-item">📚 Study Plans</a>
+    <a href="attendance.html" class="nav-item">🗓️ Attendance</a>
+    <a href="expenses.html" class="nav-item">💰 Expenses</a>
+    <a href="productivity.html" class="nav-item">📈 Productivity</a>
+    <a href="mind-break.html" class="nav-item active">🧘 Mind Break</a>
+    <a href="score.html" class="nav-item">🎯 Student Life Score</a>
+    <a href="insights.html" class="nav-item">🧠 Smart Insights</a>
+    <a href="recommendations.html" class="nav-item">💡 Recommendations</a>
+    <a href="deadline-radar.html" class="nav-item">🎯 Deadline Radar</a>
+    <a href="exams.html" class="nav-item">📝 Exams</a>
+    <a href="performance.html" class="nav-item">📊 Performance</a>
+    <a href="notes.html" class="nav-item">🗒️ Notes</a>
+    <a href="notifications.html" class="nav-item">🔔 Notifications</a>
+    <button class="logout-btn" type="button" onclick="logout()">🚪 Logout</button>
+</nav></aside>
+<main class="main-content"><section class="mind-break-page">
+    <header class="mind-break-header"><div><p class="mind-break-eyebrow">STUDENT WELLNESS / FOCUS RESET</p><h1>🧘 Mind Break</h1><p>Take a short break. Relax your mind. Come back refreshed.</p></div><div class="mind-break-header-mark">◌</div></header>
+    <div class="mind-break-grid">
+        <section class="mind-card memory-card">
+            <div class="mind-card-heading"><div><p class="mind-card-kicker">MEMORY PRACTICE</p><h2>🧠 Memory Match</h2></div><span class="score-chip" id="memoryPairs">Pairs: 0/4</span></div>
+            <p class="mind-card-description">Train your memory by matching items from different categories.</p>
+            <div class="selection-grid"><label>Category<select id="memoryCategory"><option value="fruits">🍎 Fruits</option><option value="animals">🐾 Animals</option><option value="vehicles">🚗 Vehicles</option><option value="countries">🌍 Countries</option><option value="food">🍕 Food</option><option value="technology">💻 Technology</option><option value="sports">⚽ Sports</option><option value="education">🎓 Education</option></select></label><label>Difficulty<select id="memoryDifficulty"><option value="easy">Easy · 4 pairs</option><option value="medium">Medium · 6 pairs</option><option value="hard">Hard · 8 pairs</option></select></label></div>
+            <div class="game-meta"><span id="memoryMoves">Moves: 0</span><span id="memoryTime">Time: 0s</span></div><div class="memory-grid" id="memoryGrid"></div>
+            <div class="button-row"><button class="primary-action" id="memoryStart" type="button">Start Game</button><button class="quiet-action" id="memoryRestart" type="button">Play Again</button></div><p class="status-line" id="memoryStatus" role="status">Choose a category and difficulty to begin.</p>
+        </section>
+        <section class="mind-card puzzle-card">
+            <div class="mind-card-heading"><div><p class="mind-card-kicker">MENTAL WARM-UP</p><h2>🧩 Brain Puzzle</h2></div><span class="score-chip" id="puzzleProgress">0/10</span></div>
+            <p class="mind-card-description">Challenge your mind with a quick puzzle.</p><div class="selection-grid"><label>Puzzle type<select id="puzzleType"><option value="sequence">🔢 Number Sequence</option><option value="scramble">🔤 Word Scramble</option><option value="math">➕ Quick Math</option><option value="odd">🧠 Odd One Out</option><option value="association">🔗 Word Association</option><option value="pattern">🔍 Missing Pattern</option><option value="logic">🧩 Logic Challenge</option><option value="numberLogic">🔢 Number Logic</option></select></label><label>Difficulty<select id="puzzleDifficulty"><option value="easy">🟢 Easy · 60s</option><option value="medium">🟡 Medium · 90s</option><option value="hard">🔴 Hard · 120s</option></select></label></div><div class="game-meta"><span class="puzzle-score" id="puzzleScore">Score: 0</span><span id="puzzleTimer">Time: 60s</span></div>
+            <div class="puzzle-panel"><p class="puzzle-question" id="puzzleQuestion">Choose a puzzle type to begin.</p><div class="puzzle-options" id="puzzleOptions"></div><input class="puzzle-input" id="puzzleInput" type="text" autocomplete="off" placeholder="Type your answer"><button class="primary-action" id="puzzleSubmit" type="button">Check Answer</button><p class="status-line" id="puzzleFeedback" role="status"></p></div>
+            <div class="button-row"><button class="primary-action" id="puzzleStart" type="button">Start Session</button><button class="quiet-action" id="puzzleRestart" type="button">Play Again</button></div>
+        </section>
+        <section class="mind-card breathing-card">
+            <div class="mind-card-heading"><div><p class="mind-card-kicker">RESET YOUR NERVOUS SYSTEM</p><h2>🌬️ Breathing Reset</h2></div><span class="mind-card-symbol">04</span></div><p class="mind-card-description">Slow down, breathe deeply, and reset your focus.</p>
+            <div class="selection-grid"><label>Session duration<select id="breathingDuration"><option value="60">1 minute</option><option value="120">2 minutes</option><option value="300">5 minutes</option></select></label><span class="puzzle-score" id="breathingTime">01:00</span></div><div class="breathing-stage"><div class="breathing-orbit"><div class="breathing-circle" id="breathingCircle"><strong id="breathingInstruction">Breathe In</strong><span id="breathingSeconds">4 seconds</span></div></div></div>
+            <div class="button-row"><button class="primary-action" id="breathingStart" type="button">Start</button><button class="secondary-action" id="breathingPause" type="button">Pause</button><button class="quiet-action" id="breathingReset" type="button">Reset</button></div><p class="status-line" id="breathingStatus" role="status"></p>
+        </section>
+        <section class="mind-card focus-card">
+            <div class="mind-card-heading"><div><p class="mind-card-kicker">CONCENTRATION PRACTICE</p><h2>🎯 Focus Challenge</h2></div><span class="score-chip" id="focusScore">Score: 0</span></div><p class="mind-card-description">Train your attention by following the correct target.</p><div class="game-meta"><span id="focusInstruction">Tap BLUE</span><span id="focusTime">Time: 30s</span></div><div class="focus-arena" id="focusArena"></div><div class="button-row"><button class="primary-action" id="focusStart" type="button">Start Challenge</button><button class="quiet-action" id="focusRestart" type="button">Play Again</button></div><p class="status-line" id="focusStatus" role="status">Choose only the requested color.</p>
+        </section>
+        <section class="mind-card timer-card">
+            <div class="mind-card-heading"><div><p class="mind-card-kicker">A SHORT RESET</p><h2>⏱️ Quick Break</h2></div><span class="mind-card-symbol">05</span></div><p class="mind-card-description">Take a short break and return refreshed.</p><div class="timer-display" id="breakTimerDisplay">00:01</div><div class="choice-row"><button class="choice-btn active" data-break-minutes="1" type="button">1 MIN</button><button class="choice-btn" data-break-minutes="3" type="button">3 MIN</button><button class="choice-btn" data-break-minutes="5" type="button">5 MIN</button></div><div class="button-row"><button class="primary-action" id="breakStart" type="button">Start</button><button class="secondary-action" id="breakPause" type="button">Pause</button><button class="quiet-action" id="breakReset" type="button">Reset</button></div><p class="status-line" id="breakTimerStatus" role="status">Choose a duration when you are ready.</p>
+        </section>
+    </div>
+    <section class="mind-card summary-card"><div class="mind-card-heading"><div><p class="mind-card-kicker">YOUR SESSION</p><h2>🏆 Break Summary</h2></div><span class="mind-card-symbol">06</span></div><div id="summaryEmpty" class="summary-empty">No break activity yet. Start a quick activity! 🧘</div><div id="summaryValues" class="summary-values" hidden><div><span>Games Played</span><strong id="summaryGames">0</strong></div><div><span>Best Memory Match</span><strong id="summaryMemory">--</strong></div><div><span>Best Brain Puzzle</span><strong id="summaryPuzzle">0/10</strong></div><div><span>Best Focus Challenge</span><strong id="summaryFocus">0</strong></div><div><span>Total Break Time</span><strong id="summaryTime">00:00</strong></div><div><span>Breathing Sessions</span><strong id="summaryBreathing">0</strong></div></div></section>
+</section></main>
+<script src="mind-break.js"></script><script src="student-life-os.js"></script><script src="auth.js"></script>
+</body>
+</html>

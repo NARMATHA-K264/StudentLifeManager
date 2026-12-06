@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Life Manager - Notes</title>
+    <link rel="stylesheet" href="notes.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <button class="menu-btn" type="button" onclick="toggleSidebar()" aria-label="Toggle navigation">☰</button>
+        <div class="app-title">🎓 Student Life</div>
+        <div class="page-title">🗒️ Notes</div>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+        <nav>
+            <a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+            <a href="profile.html" class="nav-item">👤 Profile</a>
+            <a href="tasks.html" class="nav-item">📋 Tasks</a>
+            <a href="study-plans.html" class="nav-item">📚 Study Plans</a>
+            <a href="attendance.html" class="nav-item">🗓️ Attendance</a>
+            <a href="expenses.html" class="nav-item">💰 Expenses</a>
+            <a href="productivity.html" class="nav-item">📈 Productivity</a>
+            <a href="score.html" class="nav-item">🎯 Student Life Score</a>
+            <a href="insights.html" class="nav-item">🧠 Smart Insights</a>
+            <a href="recommendations.html" class="nav-item">💡 Recommendations</a>
+            <a href="deadline-radar.html" class="nav-item">🎯 Deadline Radar</a>
+            <a href="exams.html" class="nav-item">📝 Exams</a>
+            <a href="performance.html" class="nav-item">📊 Performance</a>
+            <a href="notes.html" class="nav-item active">🗒️ Notes</a>
+            <a href="notifications.html" class="nav-item">🔔 Notifications</a>
+            <button class="logout-btn" type="button" onclick="logout()">🚪 Logout</button>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <section class="notes-page">
+            <header class="page-header">
+                <div>
+                    <p class="eyebrow">PERSONAL KNOWLEDGE</p>
+                    <h1>Notes</h1>
+                    <p class="page-intro">Create, find, and maintain your saved study notes.</p>
+                </div>
+                <button class="refresh-btn" type="button" onclick="loadNotes()">↻ <span>Refresh</span></button>
+            </header>
+
+            <div id="pageMessage" class="page-message" role="status" aria-live="polite">Loading notes...</div>
+
+            <section class="section-block note-form-block" aria-labelledby="formTitle">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">NOTE EDITOR</p>
+                        <h2 id="formTitle">Add a note</h2>
+                    </div>
+                </div>
+                <form id="noteForm">
+                    <div class="form-grid">
+                        <label>Title<input id="title" type="text" required></label>
+                        <label>Subject<input id="subject" type="text" required></label>
+                        <label class="full-width">Content<textarea id="content" rows="5" required></textarea></label>
+                    </div>
+                    <div class="form-actions">
+                        <button class="primary-btn" type="submit" id="saveButton">➕ Add Note</button>
+                        <button class="secondary-btn" type="button" id="cancelButton" onclick="cancelEdit()" hidden>Cancel</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="section-block" aria-labelledby="searchTitle">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">BACKEND SEARCH</p>
+                        <h2 id="searchTitle">Find notes</h2>
+                    </div>
+                </div>
+                <form id="searchForm" class="search-form">
+                    <label>Title keyword<input id="titleKeyword" type="search" placeholder="Search title"></label>
+                    <button class="secondary-btn" type="submit">⌕ Search title</button>
+                    <label>Subject<input id="subjectKeyword" type="search" placeholder="Search subject"></label>
+                    <button class="secondary-btn" type="button" onclick="searchBySubject()">⌕ Search subject</button>
+                    <button class="text-btn" type="button" onclick="loadNotes()">Show all</button>
+                </form>
+            </section>
+
+            <section id="notesContent" class="section-block" aria-labelledby="notesTitle" hidden>
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">SAVED KNOWLEDGE</p>
+                        <h2 id="notesTitle">Your notes</h2>
+                    </div>
+                    <span id="noteCount" class="note-count"></span>
+                </div>
+                <div id="noteList" class="note-list"></div>
+            </section>
+        </section>
+    </main>
+
+    <script src="notes.js"></script>
+    <script src="auth.js"></script>
+</body>
+
+</html>

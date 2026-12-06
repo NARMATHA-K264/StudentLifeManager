@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Life Manager - Study Plans</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="study-plans.css">
+    <link rel="stylesheet" href="student-life-os.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+
+        <div class="app-title">
+            🎓 Student Life
+        </div>
+
+        <div class="page-title">
+            📚 Study Plans
+        </div>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+        <nav>
+            <a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+            <a href="profile.html" class="nav-item">👤 Profile</a>
+            <a href="tasks.html" class="nav-item">📋 Tasks</a>
+            <a href="study-plans.html" class="nav-item">📚 Study Plans</a>
+            <a href="attendance.html" class="nav-item">🗓️ Attendance</a>
+            <a href="expenses.html" class="nav-item">💰 Expenses</a>
+            <a href="productivity.html" class="nav-item">📈 Productivity</a>
+            <a href="mind-break.html" class="nav-item">🧘 Mind Break</a>
+            <a href="score.html" class="nav-item">🎯 Student Life Score</a>
+            <a href="insights.html" class="nav-item">🧠 Smart Insights</a>
+            <a href="recommendations.html" class="nav-item">💡 Recommendations</a>
+            <a href="deadline-radar.html" class="nav-item">🎯 Deadline Radar</a>
+            <a href="exams.html" class="nav-item">📝 Exams</a>
+            <a href="performance.html" class="nav-item">📊 Performance</a>
+            <a href="notes.html" class="nav-item">🗒️ Notes</a>
+            <a href="notifications.html" class="nav-item">🔔 Notifications</a>
+
+            <button class="logout-btn" onclick="logout()">
+                🚪 Logout
+            </button>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <section class="study-plans-page">
+            <header class="study-plans-header">
+                <div>
+                    <p class="section-kicker">ACADEMIC PLANNING</p>
+                    <h1>Study Plans</h1>
+                    <p>Build focused sessions, stay consistent, and keep your semester moving forward.</p>
+                </div>
+
+                <img class="page-illustration header-illustration" src="illustration-study.svg" alt="Open books and a study plan">
+
+                <button class="refresh-btn" type="button" onclick="loadStudyPlans()">
+                    🔄 Refresh
+                </button>
+            </header>
+
+            <div id="pageMessage" class="page-message" role="status" aria-live="polite"></div>
+
+            <section class="study-overview" aria-label="Study plan overview">
+                <article class="overview-card">
+                    <span class="overview-icon">📚</span>
+                    <div><span>Total plans</span><strong id="totalPlans">0</strong></div>
+                </article>
+                <article class="overview-card">
+                    <span class="overview-icon overview-icon-success">✅</span>
+                    <div><span>Completed</span><strong id="completedPlans">0</strong></div>
+                </article>
+                <article class="overview-card">
+                    <span class="overview-icon overview-icon-warning">⏳</span>
+                    <div><span>Pending</span><strong id="pendingPlans">0</strong></div>
+                </article>
+            </section>
+
+            <div class="plan-layout">
+                <section class="card plan-form-card" aria-labelledby="formHeading">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-kicker">PLAN BUILDER</p>
+                            <h2 id="formHeading">Create study plan</h2>
+                        </div>
+                        <span class="form-mark">✦</span>
+                    </div>
+
+                    <form id="studyPlanForm">
+                        <input type="hidden" id="planId">
+
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label for="subject">Subject</label>
+                                <input type="text" id="subject" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="topic">Topic</label>
+                                <input type="text" id="topic" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="studyDate">Study date</label>
+                                <input type="date" id="studyDate" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="priority">Priority</label>
+                                <select id="priority" required>
+                                    <option value="LOW">Low</option>
+                                    <option value="MEDIUM" selected>Medium</option>
+                                    <option value="HIGH">High</option>
+                                </select>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="startTime">Start time</label>
+                                <input type="time" id="startTime" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="endTime">End time</label>
+                                <input type="time" id="endTime" required>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button class="primary-btn" id="savePlanButton" type="submit">
+                                <span id="savePlanLabel">Save Study Plan</span>
+                            </button>
+                            <button class="secondary-btn" id="cancelEditButton" type="button" onclick="resetPlanForm()" hidden>
+                                Cancel Edit
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="card plans-card" aria-labelledby="plansHeading">
+                    <div class="plans-header">
+                        <div>
+                            <p class="section-kicker">YOUR SCHEDULE</p>
+                            <h2 id="plansHeading">My Study Plans</h2>
+                            <p id="planCount">Loading plans...</p>
+                        </div>
+                        <span class="plans-status">Live records</span>
+                    </div>
+
+                    <div id="planList">
+                        <p class="loading">Loading study plans...</p>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <script src="study-plans.js"></script>
+    <script src="student-life-os.js"></script>
+    <script src="auth.js"></script>
+</body>
+
+</html>

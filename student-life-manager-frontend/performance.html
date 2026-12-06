@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Life Manager - Performance</title>
+    <link rel="stylesheet" href="performance.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <button class="menu-btn" type="button" onclick="toggleSidebar()" aria-label="Toggle navigation">☰</button>
+        <div class="app-title">🎓 Student Life</div>
+        <div class="page-title">📊 Performance</div>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+        <nav>
+            <a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+            <a href="profile.html" class="nav-item">👤 Profile</a>
+            <a href="tasks.html" class="nav-item">📋 Tasks</a>
+            <a href="study-plans.html" class="nav-item">📚 Study Plans</a>
+            <a href="attendance.html" class="nav-item">🗓️ Attendance</a>
+            <a href="expenses.html" class="nav-item">💰 Expenses</a>
+            <a href="productivity.html" class="nav-item">📈 Productivity</a>
+            <a href="score.html" class="nav-item">🎯 Student Life Score</a>
+            <a href="insights.html" class="nav-item">🧠 Smart Insights</a>
+            <a href="recommendations.html" class="nav-item">💡 Recommendations</a>
+            <a href="deadline-radar.html" class="nav-item">🎯 Deadline Radar</a>
+            <a href="exams.html" class="nav-item">📝 Exams</a>
+            <a href="performance.html" class="nav-item active">📊 Performance</a>
+            <a href="notes.html" class="nav-item">🗒️ Notes</a>
+            <a href="notifications.html" class="nav-item">🔔 Notifications</a>
+            <button class="logout-btn" type="button" onclick="logout()">🚪 Logout</button>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <section class="performance-page">
+            <header class="page-header">
+                <div>
+                    <p class="eyebrow">PERFORMANCE ANALYTICS</p>
+                    <h1>Performance</h1>
+                    <p class="page-intro">A live view of the performance measures returned by your backend.</p>
+                </div>
+                <button class="refresh-btn" type="button" onclick="loadPerformance()">↻ <span>Refresh</span></button>
+            </header>
+
+            <div id="pageMessage" class="page-message" role="status" aria-live="polite">Loading performance...</div>
+
+            <section id="performanceContent" hidden>
+                <div class="hero-grid">
+                    <article class="score-panel">
+                        <p class="eyebrow">STUDENT LIFE SCORE</p>
+                        <div class="score-value"><span id="studentLifeScore">--</span><small>/100</small></div>
+                        <p>Returned by the performance analytics service.</p>
+                    </article>
+                    <article class="risk-panel">
+                        <p class="eyebrow">RISK LEVEL</p>
+                        <h2 id="riskLevel">--</h2>
+                        <p>Based on the backend risk calculation.</p>
+                    </article>
+                </div>
+
+                <section class="section-block" aria-labelledby="factorsTitle">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">CONTRIBUTING FACTORS</p>
+                            <h2 id="factorsTitle">Performance measures</h2>
+                        </div>
+                    </div>
+                    <div id="factorList" class="factor-list"></div>
+                </section>
+
+                <section class="section-block" aria-labelledby="countsTitle">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">RECORDED ACTIVITY</p>
+                            <h2 id="countsTitle">Counts and spending</h2>
+                        </div>
+                    </div>
+                    <div id="countList" class="count-list"></div>
+                </section>
+
+                <div class="insight-grid">
+                    <section class="section-block" aria-labelledby="strengthsTitle">
+                        <div class="section-heading"><h2 id="strengthsTitle">Strengths</h2></div>
+                        <div id="strengthList" class="text-list"></div>
+                    </section>
+                    <section class="section-block" aria-labelledby="weaknessesTitle">
+                        <div class="section-heading"><h2 id="weaknessesTitle">Weaknesses</h2></div>
+                        <div id="weaknessList" class="text-list"></div>
+                    </section>
+                </div>
+
+                <section class="section-block" aria-labelledby="recommendationsTitle">
+                    <div class="section-heading"><h2 id="recommendationsTitle">Recommendations</h2></div>
+                    <div id="recommendationList" class="text-list"></div>
+                </section>
+            </section>
+        </section>
+    </main>
+
+    <script src="performance.js"></script>
+    <script src="auth.js"></script>
+</body>
+
+</html>

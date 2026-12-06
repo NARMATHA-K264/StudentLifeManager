@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Life Manager - Student Life Score</title>
+    <link rel="stylesheet" href="score.css">
+    <link rel="stylesheet" href="student-life-os.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <button class="menu-btn" type="button" onclick="toggleSidebar()" aria-label="Toggle navigation">☰</button>
+        <div class="app-title">🎓 Student Life</div>
+        <div class="page-title">🎯 Student Life Score</div>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+        <nav>
+            <a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+            <a href="profile.html" class="nav-item">👤 Profile</a>
+            <a href="tasks.html" class="nav-item">📋 Tasks</a>
+            <a href="study-plans.html" class="nav-item">📚 Study Plans</a>
+            <a href="attendance.html" class="nav-item">🗓️ Attendance</a>
+            <a href="expenses.html" class="nav-item">💰 Expenses</a>
+            <a href="productivity.html" class="nav-item">📈 Productivity</a>
+            <a href="mind-break.html" class="nav-item">🧘 Mind Break</a>
+            <a href="score.html" class="nav-item">🎯 Student Life Score</a>
+            <a href="insights.html" class="nav-item">🧠 Smart Insights</a>
+            <a href="recommendations.html" class="nav-item">💡 Recommendations</a>
+            <a href="deadline-radar.html" class="nav-item">🎯 Deadline Radar</a>
+            <a href="exams.html" class="nav-item">📝 Exams</a>
+            <a href="performance.html" class="nav-item">📊 Performance</a>
+            <a href="notes.html" class="nav-item">🗒️ Notes</a>
+            <a href="notifications.html" class="nav-item">🔔 Notifications</a>
+            <button class="logout-btn" type="button" onclick="logout()">🚪 Logout</button>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <section class="score-page">
+            <header class="score-header">
+                <div>
+                    <h1>Student Life Score</h1>
+                    <p>Your current score, calculated from your real student-life activity.</p>
+                </div>
+                <button class="refresh-btn" type="button" onclick="loadScore()">🔄 Refresh</button>
+            </header>
+
+            <div id="pageMessage" class="page-message" role="status" aria-live="polite"></div>
+
+            <section id="scoreContent" class="score-content" hidden>
+                <div class="score-overview">
+                    <img class="page-illustration score-illustration" src="illustration-score.svg" alt="Achievement star inside a score ring">
+                    <div class="score-ring" id="scoreRing" aria-label="Student Life Score">
+                        <div class="score-ring-inner">
+                            <strong id="scoreValue">--</strong>
+                            <span>/ 100</span>
+                        </div>
+                    </div>
+                    <div class="score-copy">
+                        <p class="eyebrow">STUDENT LIFE SCORE 2.0</p>
+                        <h2 id="scoreLabel">Score available</h2>
+                        <p id="scoreSummary">Calculated directly by the backend.</p>
+                    </div>
+                </div>
+
+                <section class="factors-section" aria-labelledby="factorsTitle">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">CALCULATION BREAKDOWN</p>
+                            <h2 id="factorsTitle">Contributing factors</h2>
+                        </div>
+                        <span id="factorCount" class="factor-count"></span>
+                    </div>
+                    <div id="factors" class="factors-grid"></div>
+                </section>
+            </section>
+        </section>
+    </main>
+
+    <script src="score.js"></script>
+    <script src="student-life-os.js"></script>
+    <script src="auth.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Life Manager - Deadline Radar</title>
+    <link rel="stylesheet" href="deadline-radar.css">
+    <link rel="stylesheet" href="student-life-os.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <button class="menu-btn" type="button" onclick="toggleSidebar()" aria-label="Toggle navigation">
+            ☰
+        </button>
+        <div class="app-title">
+            🎓 Student Life
+        </div>
+        <div class="page-title">🎯 Deadline Radar</div>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+        <nav>
+            <a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+            <a href="profile.html" class="nav-item">👤 Profile</a>
+            <a href="tasks.html" class="nav-item">📋 Tasks</a>
+            <a href="study-plans.html" class="nav-item">📚 Study Plans</a>
+            <a href="attendance.html" class="nav-item">🗓️ Attendance</a>
+            <a href="expenses.html" class="nav-item">💰 Expenses</a>
+            <a href="productivity.html" class="nav-item">📈 Productivity</a>
+            <a href="mind-break.html" class="nav-item">🧘 Mind Break</a>
+            <a href="score.html" class="nav-item">🎯 Student Life Score</a>
+            <a href="insights.html" class="nav-item">🧠 Smart Insights</a>
+            <a href="recommendations.html" class="nav-item">💡 Recommendations</a>
+            <a href="deadline-radar.html" class="nav-item active">🎯 Deadline Radar</a>
+            <a href="exams.html" class="nav-item">📝 Exams</a>
+            <a href="performance.html" class="nav-item">📊 Performance</a>
+            <a href="notes.html" class="nav-item">🗒️ Notes</a>
+            <a href="notifications.html" class="nav-item">🔔 Notifications</a>
+            <button class="logout-btn" type="button" onclick="logout()">🚪 Logout</button>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <section class="radar-page">
+            <div class="page-header">
+                <div>
+                    <p class="eyebrow">TASK DEADLINES</p>
+                    <h1>Deadline Radar</h1>
+                    <p class="page-intro">Live urgency signals for your current tasks.</p>
+                </div>
+                <button class="refresh-btn" type="button" onclick="loadRadar()">
+                    ↻ <span>Refresh</span>
+                </button>
+            </div>
+
+            <div id="loading" class="state-panel" role="status">Loading deadlines...</div>
+            <div id="error" class="state-panel error-panel" role="alert" hidden></div>
+            <section id="radarContent" class="radar-content" aria-live="polite" hidden>
+                <div class="radar-summary">
+                    <img class="page-illustration radar-illustration" src="illustration-radar.svg" alt="Deadline radar scanning task signals">
+                    <span class="summary-mark">◌</span>
+                    <div>
+                        <p class="summary-label">REAL-TIME TASK SIGNALS</p>
+                        <h2 id="taskCount">0 tasks</h2>
+                    </div>
+                    <p id="lastUpdated" class="last-updated"></p>
+                </div>
+                <div class="radar-metrics" aria-label="Deadline overview">
+                    <div class="radar-metric"><span>Pending</span><strong id="pendingCount">0</strong></div>
+                    <div class="radar-metric radar-metric-danger"><span>Urgent</span><strong id="urgentCount">0</strong></div>
+                    <div class="radar-metric radar-metric-warning"><span>High priority</span><strong id="highPriorityCount">0</strong></div>
+                    <div class="radar-metric radar-metric-success"><span>Completed</span><strong id="completedCount">0</strong></div>
+                </div>
+                <div id="taskList" class="task-list"></div>
+            </section>
+        </section>
+    </main>
+
+    <script src="deadline-radar.js"></script>
+    <script src="student-life-os.js"></script>
+    <script src="auth.js"></script>
+</body>
+
+</html>

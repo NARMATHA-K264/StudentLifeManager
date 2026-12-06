@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Life Manager - Recommendations</title>
+    <link rel="stylesheet" href="recommendations.css">
+    <link rel="stylesheet" href="student-life-os.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <button class="menu-btn" type="button" onclick="toggleSidebar()" aria-label="Toggle navigation">☰</button>
+        <div class="app-title">🎓 Student Life</div>
+        <div class="page-title">💡 Recommendations</div>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+        <nav>
+            <a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+            <a href="profile.html" class="nav-item">👤 Profile</a>
+            <a href="tasks.html" class="nav-item">📋 Tasks</a>
+            <a href="study-plans.html" class="nav-item">📚 Study Plans</a>
+            <a href="attendance.html" class="nav-item">🗓️ Attendance</a>
+            <a href="expenses.html" class="nav-item">💰 Expenses</a>
+            <a href="productivity.html" class="nav-item">📈 Productivity</a>
+            <a href="mind-break.html" class="nav-item">🧘 Mind Break</a>
+            <a href="score.html" class="nav-item">🎯 Student Life Score</a>
+            <a href="insights.html" class="nav-item">🧠 Smart Insights</a>
+            <a href="recommendations.html" class="nav-item">💡 Recommendations</a>
+            <a href="deadline-radar.html" class="nav-item">🎯 Deadline Radar</a>
+            <a href="exams.html" class="nav-item">📝 Exams</a>
+            <a href="performance.html" class="nav-item">📊 Performance</a>
+            <a href="notes.html" class="nav-item">🗒️ Notes</a>
+            <a href="notifications.html" class="nav-item">🔔 Notifications</a>
+            <button class="logout-btn" type="button" onclick="logout()">🚪 Logout</button>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <section class="recommendations-page">
+            <header class="recommendations-header">
+                <div>
+                    <h1>Recommendations</h1>
+                    <p>Practical guidance generated from your current student-life records.</p>
+                </div>
+                <button class="refresh-btn" type="button" onclick="loadRecommendations()">🔄 Refresh</button>
+            </header>
+
+            <div id="pageMessage" class="page-message" role="status" aria-live="polite"></div>
+
+            <section id="recommendationsContent" class="recommendations-content" hidden>
+                <div class="recommendations-intro">
+                    <img class="page-illustration intro-illustration" src="illustration-recommendations.svg" alt="Growth path with an upward arrow">
+                    <div class="intro-mark">💡</div>
+                    <div>
+                        <p class="eyebrow">BACKEND GENERATED</p>
+                        <h2>Next steps for your student life</h2>
+                        <p>These recommendations come directly from the Recommendations service.</p>
+                    </div>
+                </div>
+
+                <section class="recommendation-list-section" aria-labelledby="recommendationsTitle">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">CURRENT GUIDANCE</p>
+                            <h2 id="recommendationsTitle">Your recommendations</h2>
+                        </div>
+                        <span id="recommendationCount" class="recommendation-count"></span>
+                    </div>
+                    <div id="recommendationList" class="recommendation-list"></div>
+                </section>
+            </section>
+        </section>
+    </main>
+
+    <script src="recommendations.js"></script>
+    <script src="student-life-os.js"></script>
+    <script src="auth.js"></script>
+</body>
+
+</html>

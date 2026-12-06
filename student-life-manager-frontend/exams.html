@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Life Manager - Exams</title>
+    <link rel="stylesheet" href="exams.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <button class="menu-btn" type="button" onclick="toggleSidebar()" aria-label="Toggle navigation">☰</button>
+        <div class="app-title">🎓 Student Life</div>
+        <div class="page-title">📝 Exams</div>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+        <nav>
+            <a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+            <a href="profile.html" class="nav-item">👤 Profile</a>
+            <a href="tasks.html" class="nav-item">📋 Tasks</a>
+            <a href="study-plans.html" class="nav-item">📚 Study Plans</a>
+            <a href="attendance.html" class="nav-item">🗓️ Attendance</a>
+            <a href="expenses.html" class="nav-item">💰 Expenses</a>
+            <a href="productivity.html" class="nav-item">📈 Productivity</a>
+            <a href="score.html" class="nav-item">🎯 Student Life Score</a>
+            <a href="insights.html" class="nav-item">🧠 Smart Insights</a>
+            <a href="recommendations.html" class="nav-item">💡 Recommendations</a>
+            <a href="deadline-radar.html" class="nav-item">🎯 Deadline Radar</a>
+            <a href="exams.html" class="nav-item active">📝 Exams</a>
+            <a href="performance.html" class="nav-item">📊 Performance</a>
+            <a href="notes.html" class="nav-item">🗒️ Notes</a>
+            <a href="notifications.html" class="nav-item">🔔 Notifications</a>
+            <button class="logout-btn" type="button" onclick="logout()">🚪 Logout</button>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <section class="exams-page">
+            <header class="page-header">
+                <div>
+                    <p class="eyebrow">ACADEMIC CALENDAR</p>
+                    <h1>Exams</h1>
+                    <p class="page-intro">Your exam records and preparation guidance from the backend.</p>
+                </div>
+                <button class="refresh-btn" type="button" onclick="loadExams()">↻ <span>Refresh</span></button>
+            </header>
+
+            <div id="pageMessage" class="page-message" role="status" aria-live="polite">Loading exams...</div>
+
+            <section id="examsContent" hidden>
+                <div class="summary-strip">
+                    <div class="summary-icon">📝</div>
+                    <div>
+                        <h2 id="examCount">0 exams</h2>
+                    </div>
+                    <p id="updatedAt" class="updated-at"></p>
+                </div>
+
+                <div class="exam-overview" aria-label="Exam overview">
+                    <article class="overview-card"><span>Upcoming</span><strong id="upcomingExamCount">0</strong></article>
+                    <article class="overview-card"><span>Past</span><strong id="pastExamCount">0</strong></article>
+                    <article class="overview-card"><span>Next exam</span><strong id="nextExamDate">--</strong></article>
+                </div>
+
+                <section class="section-block" aria-labelledby="examListTitle">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">BACKEND RECORDS</p>
+                            <h2 id="examListTitle">Your exams</h2>
+                        </div>
+                    </div>
+                    <div id="examList" class="exam-list"></div>
+                </section>
+
+                <section class="section-block" aria-labelledby="preparationTitle">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">BACKEND GUIDANCE</p>
+                            <h2 id="preparationTitle">Preparation information</h2>
+                        </div>
+                    </div>
+                    <div id="preparationList" class="preparation-list"></div>
+                </section>
+            </section>
+        </section>
+    </main>
+
+    <script src="exams.js"></script>
+    <script src="auth.js"></script>
+</body>
+
+</html>

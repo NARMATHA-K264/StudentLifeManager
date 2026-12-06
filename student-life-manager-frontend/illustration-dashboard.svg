@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-labelledby="title desc">
+	<title id="title">Student studying with a laptop</title>
+	<desc id="desc">A full-length student works at a laptop beside books and a small plant.</desc>
+	<rect width="560" height="420" rx="42" fill="#eef0ff"/>
+	<circle cx="438" cy="92" r="64" fill="#c4b5fd" opacity=".65"/>
+	<path d="M90 356h390" stroke="#a5b4fc" stroke-width="10" stroke-linecap="round"/>
+	<path d="M108 342h342v18H108z" fill="#3730a3"/>
+	<path d="M137 254h74v88h-74z" fill="#7c3aed"/>
+	<path d="M120 252h108v18H120z" fill="#a78bfa"/>
+	<path d="M386 337c8-54 31-81 62-81s54 27 62 81" fill="#4f46e5"/>
+	<path d="M412 340h55l30 20h-86z" fill="#312e81"/>
+	<circle cx="436" cy="129" r="39" fill="#f8c9a7"/>
+	<path d="M397 126c4-46 74-54 83 1l-17-17c-19 10-39 10-58 2z" fill="#242866"/>
+	<path d="M404 171c19 12 45 13 65 0l-9 67h-50z" fill="#22d3ee"/>
+	<path d="M414 232 378 292M459 232l39 60" fill="none" stroke="#f8c9a7" stroke-width="18" stroke-linecap="round"/>
+	<path d="M378 292 350 336M498 292l35 43" fill="none" stroke="#242866" stroke-width="22" stroke-linecap="round"/>
+	<path d="M344 336h28M522 336h28" stroke="#f8c9a7" stroke-width="12" stroke-linecap="round"/>
+	<path d="M292 224h112l-11 83H281z" fill="#172554" stroke="#22d3ee" stroke-width="6"/>
+	<path d="M274 309h147l18 13H254z" fill="#c4b5fd" stroke="#4f46e5" stroke-width="5"/>
+	<path d="M319 240h55v30h-55z" fill="#818cf8" opacity=".8"/>
+	<path d="M214 327c-5-38 5-70 27-86M230 241c-17-14-24-32-14-52" fill="none" stroke="#16845b" stroke-width="9" stroke-linecap="round"/>
+	<path d="M198 327h43l-8 15h-43z" fill="#22d3ee"/>
+	<path d="M49 344h67M60 326h44" stroke="#7c3aed" stroke-width="9" stroke-linecap="round"/>
+	<path d="M475 61h35M492 44v35" stroke="#22d3ee" stroke-width="7" stroke-linecap="round"/>
+</svg>

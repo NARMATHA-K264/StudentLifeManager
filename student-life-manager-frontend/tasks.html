@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Life Manager - Tasks</title>
+
+    <!-- USE SAME CSS AS DASHBOARD -->
+    <link rel="stylesheet" href="dashboard.css">
+
+    <!-- TASKS CSS -->
+    <link rel="stylesheet" href="tasks.css">
+    <link rel="stylesheet" href="student-life-os.css">
+</head>
+
+<body>
+
+    <!-- =========================================
+         FIXED TOP BAR
+         ========================================= -->
+
+    <header class="topbar">
+
+        <button class="menu-btn" onclick="toggleSidebar()">
+            ☰
+        </button>
+
+        <div class="app-title">
+            🎓 Student Life
+        </div>
+
+        <div class="page-title">📋 Tasks</div>
+
+    </header>
+
+
+    <!-- =========================================
+         SIDEBAR
+         ========================================= -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <nav>
+
+            <a href="dashboard.html" class="nav-item">
+                📊 Dashboard
+            </a>
+
+            <a href="profile.html" class="nav-item">
+                👤 Profile
+            </a>
+
+            <a href="tasks.html" class="nav-item">
+                📋 Tasks
+            </a>
+
+            <a href="study-plans.html" class="nav-item">
+                📚 Study Plans
+            </a>
+
+            <a href="attendance.html" class="nav-item">
+                🗓️ Attendance
+            </a>
+
+            <a href="expenses.html" class="nav-item">
+                💰 Expenses
+            </a>
+
+            <a href="productivity.html" class="nav-item">
+                📈 Productivity
+            </a>
+
+            <a href="mind-break.html" class="nav-item">
+                🧘 Mind Break
+            </a>
+
+            <a href="score.html" class="nav-item">
+                🎯 Student Life Score
+            </a>
+
+            <a href="insights.html" class="nav-item">
+                🧠 Smart Insights
+            </a>
+
+            <a href="recommendations.html" class="nav-item">
+                💡 Recommendations
+            </a>
+
+            <a href="deadline-radar.html" class="nav-item">
+                🎯 Deadline Radar
+            </a>
+
+            <a href="exams.html" class="nav-item">
+                📝 Exams
+            </a>
+
+            <a href="performance.html" class="nav-item">
+                📊 Performance
+            </a>
+
+            <a href="notes.html" class="nav-item">
+                🗒️ Notes
+            </a>
+
+            <a href="notifications.html" class="nav-item">
+                🔔 Notifications
+            </a>
+
+            <button class="logout-btn" onclick="logout()">
+                🚪 Logout
+            </button>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- =========================================
+         MAIN CONTENT
+         ========================================= -->
+
+    <main class="main-content">
+        <section class="tasks-page">
+
+            <div class="dashboard-header tasks-heading">
+                <div class="os-hero-copy">
+                    <p class="section-kicker">WORKLOAD MANAGEMENT</p>
+                    <h1>Tasks</h1>
+                    <p>Capture deadlines, prioritize your workload, and keep progress visible.</p>
+                </div>
+                <img class="os-hero-illustration task-hero-illustration" src="illustration-tasks.svg" alt="Student managing tasks and checklist">
+
+            </div>
+
+
+            <!-- =================================
+                 STATISTICS
+                 ================================= -->
+
+            <div class="stats">
+
+                <div class="stat-card">
+
+                    <span>📋</span>
+
+                    <div>
+                        <h3 id="totalTasks">0</h3>
+                        <p>Total Tasks</p>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>⏳</span>
+
+                    <div>
+                        <h3 id="pendingTasks">0</h3>
+                        <p>Pending</p>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>✅</span>
+
+                    <div>
+                        <h3 id="completedTasks">0</h3>
+                        <p>Completed</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================
+                 ADD TASK
+                 ================================= -->
+
+            <div class="card">
+
+                <div class="card-title">
+
+                    <h2>
+                        ➕ Add New Task
+                    </h2>
+
+                </div>
+
+
+                <form id="taskForm">
+
+                    <div class="form-grid">
+
+
+                        <div>
+
+                            <label>
+                                Task Title
+                            </label>
+
+                            <input
+                                type="text"
+                                id="title"
+                                placeholder="Example: DBMS Assignment"
+                                required>
+
+                        </div>
+
+
+                        <div>
+
+                            <label>
+                                Subject
+                            </label>
+
+                            <input
+                                type="text"
+                                id="subject"
+                                placeholder="Example: DBMS"
+                                required>
+
+                        </div>
+
+
+                        <div>
+
+                            <label>
+                                Description
+                            </label>
+
+                            <input
+                                type="text"
+                                id="description"
+                                placeholder="Task description">
+
+                        </div>
+
+
+                        <div>
+
+                            <label>
+                                Deadline
+                            </label>
+
+                            <input
+                                type="datetime-local"
+                                id="deadline"
+                                required>
+
+                        </div>
+
+
+                        <div>
+
+                            <label>
+                                Priority
+                            </label>
+
+                            <select id="priority">
+
+                                <option value="LOW">
+                                    Low
+                                </option>
+
+                                <option value="MEDIUM" selected>
+                                    Medium
+                                </option>
+
+                                <option value="HIGH">
+                                    High
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        class="add-btn"
+                        type="submit">
+
+                        ➕ Add Task
+
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- =================================
+                 MY TASKS
+                 ================================= -->
+
+            <div class="card">
+
+                <div class="tasks-header">
+
+                    <div>
+
+                        <h2>
+                            📋 My Tasks
+                        </h2>
+
+                        <p>
+                            Your current tasks
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        class="refresh-btn"
+                        onclick="loadTasks()">
+
+                        🔄 Refresh
+
+                    </button>
+
+                </div>
+
+
+                <div id="taskList">
+
+                    <p class="loading">
+                        Loading tasks...
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="tasks.js"></script>
+    <script src="student-life-os.js"></script>
+    <script src="auth.js"></script>
+
+</body>
+
+</html>
